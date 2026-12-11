@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">ShopSphere</string>
+    <string name="splash_logo_content_description">ShopSphere logo</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_get_started">Get started</string>
+    <string name="onboarding_page_indicator">Page %1$d of %2$d</string>
+    <string name="onboarding_title_1">Deliver at your door step</string>
+    <string name="onboarding_subtitle_1">From Our Doorstep to Yours - Swift, Secure, and Contactless Delivery!</string>
+    <string name="onboarding_title_2">Search your product</string>
+    <string name="onboarding_subtitle_2">Navigate Our Collection with Ease - Discover Quality, Value, and Variety in Every Search!</string>
+    <string name="onboarding_title_3">Add product to your cart</string>
+    <string name="onboarding_subtitle_3">Welcome to a World of Limitless Choices - Your Perfect Product Awaits!</string>
+
+    <string name="placeholder_login">Login — coming next</string>
+    <string name="placeholder_home">Home — coming next</string>
+</resources>

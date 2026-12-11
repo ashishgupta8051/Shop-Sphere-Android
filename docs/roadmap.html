@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopSphere Roadmap</title>
+<style>
+  :root {
+    --bg: #f7f8fc;
+    --surface: #ffffff;
+    --text: #232323;
+    --muted: #5d6470;
+    --border: #e1e4ec;
+    --primary: #4b68ff;
+    --primary-soft: #eef1ff;
+    --done: #0f8a6c;
+    --done-soft: #e3f6f0;
+    --next: #c2570c;
+    --next-soft: #fdeede;
+    --planned: #5d6470;
+    --planned-soft: #eceef3;
+    --chip-bg: #f1f3f9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15171c;
+      --surface: #1e2128;
+      --text: #eceef3;
+      --muted: #a3abb9;
+      --border: #30343e;
+      --primary: #8a9cff;
+      --primary-soft: #252b47;
+      --done: #4fd1ae;
+      --done-soft: #17322c;
+      --next: #f5a55f;
+      --next-soft: #3a2a1a;
+      --planned: #a3abb9;
+      --planned-soft: #2a2e37;
+      --chip-bg: #282c35;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 16px 80px; }
+  .eyebrow {
+    font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--primary);
+  }
+  h1 { font-size: clamp(28px, 5vw, 38px); line-height: 1.2; margin: 8px 0 12px; }
+  .lede { color: var(--muted); font-size: 17px; margin: 0 0 24px; max-width: 64ch; }
+  h2 { font-size: 22px; margin: 48px 0 16px; line-height: 1.3; }
+  h3 { font-size: 17px; margin: 0; line-height: 1.35; }
+  p { margin: 8px 0; }
+
+  /* Summary strip */
+  .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 8px; }
+  .stat {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+  }
+  .stat b { display: block; font-size: 26px; line-height: 1.2; }
+  .stat span { font-size: 13px; color: var(--muted); }
+  .stat.done b { color: var(--done); }
+  .stat.next b { color: var(--next); }
+  .progress { height: 8px; background: var(--planned-soft); border-radius: 999px; overflow: hidden; margin: 16px 0 4px; }
+  .progress i { display: block; height: 100%; width: 27.3%; background: var(--done); border-radius: 999px; }
+  .progress-label { font-size: 13px; color: var(--muted); }
+
+  /* Badges and chips */
+  .badge {
+    display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    white-space: nowrap;
+  }
+  .badge.done { background: var(--done-soft); color: var(--done); }
+  .badge.next { background: var(--next-soft); color: var(--next); }
+  .badge.planned { background: var(--planned-soft); color: var(--planned); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip {
+    background: var(--chip-bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 2px 9px; font-size: 13px;
+  }
+  .chip.new { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); font-weight: 600; }
+  .legend { font-size: 13px; color: var(--muted); margin: 0 0 20px; }
+  .legend .chip { margin: 0 2px; }
+
+  /* Timeline */
+  .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+  .timeline::before {
+    content: ""; position: absolute; left: 15px; top: 8px; bottom: 8px; width: 2px; background: var(--border);
+  }
+  .phase { position: relative; padding-left: 48px; margin-bottom: 16px; }
+  .dot {
+    position: absolute; left: 0; top: 18px; width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700;
+    background: var(--planned-soft); color: var(--planned); border: 2px solid var(--bg);
+  }
+  .phase.done .dot { background: var(--done); color: #fff; }
+  .phase.next .dot { background: var(--next); color: #fff; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px;
+  }
+  .phase.next .card { border-color: var(--next); }
+  .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .screens { color: var(--muted); font-size: 14.5px; margin: 6px 0 0; }
+  .learn { font-size: 14.5px; margin: 10px 0 0; }
+  .learn b { font-weight: 600; }
+
+  /* Technology table */
+  .table-wrap {
+    overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; min-width: 560px; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  td:first-child { font-weight: 600; }
+  td.num { white-space: nowrap; color: var(--muted); }
+
+  footer { color: var(--muted); font-size: 13.5px; margin-top: 40px; }
+  @media (max-width: 520px) {
+    .summary { grid-template-columns: 1fr; }
+    .card-head { flex-direction: column; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <div class="eyebrow">ShopSphere · Android</div>
+  <h1>Project roadmap</h1>
+  <p class="lede">ShopSphere is an e-commerce app for Android: a native rewrite of an existing Flutter app in Kotlin and Jetpack Compose, built one feature at a time to learn Compose and modern Android architecture.</p>
+
+  <div class="summary">
+    <div class="stat done"><b>3</b><span>phases done</span></div>
+    <div class="stat next"><b>1</b><span>up next: Authentication</span></div>
+    <div class="stat"><b>7</b><span>phases planned</span></div>
+  </div>
+  <div class="progress"><i></i></div>
+  <div class="progress-label">3 of 11 phases complete</div>
+
+  <h2>Roadmap</h2>
+  <p class="legend">Each phase lists the screens it delivers and the technology it uses. <span class="chip new">Highlighted</span> means the technology is introduced in that phase.</p>
+
+  <ol class="timeline">
+
+    <li class="phase done">
+      <span class="dot">1</span>
+      <div class="card">
+        <div class="card-head"><h3>Foundation</h3><span class="badge done">Done</span></div>
+        <p class="screens">Project setup, app theme, dependency injection and navigation skeleton.</p>
+        <p class="learn"><b>You learn:</b> how a Compose project is structured, theming with Material 3, and how dependencies are provided.</p>
+        <div class="chips">
+          <span class="chip new">Kotlin</span>
+          <span class="chip new">Jetpack Compose</span>
+          <span class="chip new">Material 3</span>
+          <span class="chip new">Gradle version catalog</span>
+          <span class="chip new">Koin</span>
+          <span class="chip new">Navigation Compose (type-safe)</span>
+          <span class="chip new">DataStore</span>
+        </div>
+      </div>
+    </li>
+
+    <li class="phase done">
+      <span class="dot">2</span>
+      <div class="card">
+        <div class="card-head"><h3>Splash</h3><span class="badge done">Done</span></div>
+        <p class="screens">System splash, animated logo, and the decision of where the app starts.</p>
+        <p class="learn"><b>You learn:</b> the Screen / Route / ViewModel split, exposing state with StateFlow, and running work in coroutines.</p>
+        <div class="chips">
+          <span class="chip new">Splash Screen API</span>
+          <span class="chip new">MVVM + UDF</span>
+          <span class="chip new">ViewModel + StateFlow</span>
+          <span class="chip new">Coroutines + Flow</span>
+          <span class="chip new">Compose animation</span>
+          <span class="chip new">JUnit</span>
+          <span class="chip new">Turbine</span>
+          <span class="chip new">coroutines-test</span>
+          <span class="chip new">Compose UI test</span>
+        </div>
+      </div>
+    </li>
+
+    <li class="phase done">
+      <span class="dot">3</span>
+      <div class="card">
+        <div class="card-head"><h3>Onboarding</h3><span class="badge done">Done</span></div>
+        <p class="screens">Three swipeable pages with animated illustrations, Skip, dot indicator and next button. Shown only on first launch.</p>
+        <p class="learn"><b>You learn:</b> pagers, side effects (<code>LaunchedEffect</code>, <code>snapshotFlow</code>), UI events, and animated state.</p>
+        <div class="chips">
+          <span class="chip new">HorizontalPager</span>
+          <span class="chip new">Compose side effects</span>
+          <span class="chip new">Coil (GIF)</span>
+          <span class="chip">ViewModel + StateFlow</span>
+          <span class="chip">DataStore</span>
+          <span class="chip">Compose UI test</span>
+        </div>
+      </div>
+    </li>
+
+    <li class="phase next">
+      <span class="dot">4</span>
+      <div class="card">
+        <div class="card-head"><h3>Authentication</h3><span class="badge next">Next</span></div>
+        <p class="screens">Login, signup, verify email, forgot password, reset password.</p>
+        <p class="learn"><b>You learn:</b> forms and validation, the first network calls, typed error handling, and storing a session.</p>
+        <div class="chips">
+          <span class="chip new">Ktor Client (OkHttp)</span>
+          <span class="chip new">Kotlinx Serialization</span>
+          <span class="chip new">DummyJSON API</span>
+          <span class="chip new">Text fields + validation</span>
+          <span class="chip new">Repository pattern</span>
+          <span class="chip new">Result / AppError types</span>
+          <span class="chip new">Auth tokens + refresh</span>
+          <span class="chip">DataStore</span>
+        </div>
+      </div>
+    </li>
+
+    <li class="phase">
+      <span class="dot">5</span>
+      <div class="card">
+        <div class="card-head"><h3>App shell and Home</h3><span class="badge planned">Planned</span></div>
+        <p class="screens">Bottom navigation (Home, Store, Wishlist, Profile); home header, search bar, categories row, promo banner carousel, popular products grid.</p>
+        <p class="learn"><b>You learn:</b> scaffolds and nested navigation, lazy lists and grids, loading network images, and caching data for offline use.</p>
+        <div class="chips">
+          <span class="chip new">Scaffold + NavigationBar</span>
+          <span class="chip new">Nested nav graphs</span>
+          <span class="chip new">LazyRow / LazyVerticalGrid</span>
+          <span class="chip new">Room</span>
+          <span class="chip new">Offline-first caching</span>
+          <span class="chip new">Custom shapes (curved header)</span>
+          <span class="chip new">Loading / empty / error states</span>
+          <span class="chip">Coil</span>
+          <span class="chip">Ktor Client</span>
+        </div>
+      </div>
+    </li>
+
+    <li class="phase">
+      <span class="dot">6</span>
+      <div class="card">
+        <div class="card-head"><h3>Store and catalog</h3><span class="badge planned">Planned</span></div>
+        <p class="screens">Store with brand showcase and category tabs, all products (sortable), brand list, brand products, sub-categories.</p>
+        <p class="learn"><b>You learn:</b> tabs, paging through a large list, sorting and searching, and putting shared logic in use cases.</p>
+        <div class="chips">
+          <span class="chip new">Tabs</span>
+          <span class="chip new">Pagination</span>
+          <span class="chip new">Search + sort</span>
+          <span class="chip new">Use cases</span>
+          <span class="chip">Room</span>
+          <span class="chip">Ktor Client</span>
+          <span class="chip">LazyVerticalGrid</span>
+        </div>
+      </div>
+    </li>
+
+    <li class="phase">
+      <span class="dot">7</span>
+      <div class="card">
+        <div class="card-head"><h3>Product details and reviews</h3><span class="badge planned">Planned</span></div>
+        <p class="screens">Image slider, product info, variants, rating and share, bottom add-to-cart bar; reviews with overall rating, progress bars and review cards.</p>
+        <p class="learn"><b>You learn:</b> passing arguments between screens, building reusable components, and sharing content with other apps.</p>
+        <div class="chips">
+          <span class="chip new">Navigation arguments</span>
+          <span class="chip new">Choice chips</span>
+          <span class="chip new">Rating bar + progress bars</span>
+          <span class="chip new">Android share sheet</span>
+          <span class="chip">HorizontalPager</span>
+          <span class="chip">Coil</span>
+        </div>
+      </div>
+    </li>
+
+    <li class="phase">
+      <span class="dot">8</span>
+      <div class="card">
+        <div class="card-head"><h3>Wishlist and cart</h3><span class="badge planned">Planned</span></div>
+        <p class="screens">Wishlist tab, cart with quantities and totals.</p>
+        <p class="learn"><b>You learn:</b> storing the app's own data locally and having the UI update automatically when it changes.</p>
+        <div class="chips">
+          <span class="chip new">Room entities + DAOs</span>
+          <span class="chip new">Reactive queries (Flow from Room)</span>
+          <span class="chip new">Derived state (<code>stateIn</code>)</span>
+          <span class="chip">Use cases</span>
+          <span class="chip">Repository pattern</span>
+        </div>
+      </div>
+    </li>
+
+    <li class="phase">
+      <span class="dot">9</span>
+      <div class="card">
+        <div class="card-head"><h3>Checkout and orders</h3><span class="badge planned">Planned</span></div>
+        <p class="screens">Checkout (billing address, amount, payment method), simulated payment success screen, order list.</p>
+        <p class="learn"><b>You learn:</b> multi-step flows, bottom sheets, and saving several related records together.</p>
+        <div class="chips">
+          <span class="chip new">Bottom sheets</span>
+          <span class="chip new">Room relations + transactions</span>
+          <span class="chip new">Multi-step flow</span>
+          <span class="chip">Use cases</span>
+          <span class="chip">Navigation Compose</span>
+        </div>
+      </div>
+    </li>
+
+    <li class="phase">
+      <span class="dot">10</span>
+      <div class="card">
+        <div class="card-head"><h3>Profile and settings</h3><span class="badge planned">Planned</span></div>
+        <p class="screens">Profile, profile menu, settings, address list, add new address, logout.</p>
+        <p class="learn"><b>You learn:</b> settings screens, switching theme at runtime, and clearing a session on logout.</p>
+        <div class="chips">
+          <span class="chip new">Settings tiles + switches</span>
+          <span class="chip new">Runtime theme switching</span>
+          <span class="chip">DataStore</span>
+          <span class="chip">Room</span>
+          <span class="chip">Auth tokens</span>
+        </div>
+      </div>
+    </li>
+
+    <li class="phase">
+      <span class="dot">11</span>
+      <div class="card">
+        <div class="card-head"><h3>Polish</h3><span class="badge planned">Planned</span></div>
+        <p class="screens">Tablet and landscape layouts, performance, accessibility, wider test coverage.</p>
+        <p class="learn"><b>You learn:</b> adapting layouts to screen size, keeping recomposition cheap, and testing with mocks.</p>
+        <div class="chips">
+          <span class="chip new">WindowSizeClass</span>
+          <span class="chip new">Compose performance</span>
+          <span class="chip new">Accessibility</span>
+          <span class="chip new">MockK</span>
+          <span class="chip new">Android lint</span>
+          <span class="chip">Compose UI test</span>
+        </div>
+      </div>
+    </li>
+
+  </ol>
+
+  <h2>All technologies</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Area</th><th>Technology</th><th>Used for</th><th>Phase</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Language</td><td>Kotlin</td><td>The whole app</td><td class="num">1</td><td><span class="badge done">Covered</span></td></tr>
+        <tr><td>UI</td><td>Jetpack Compose + Material 3</td><td>Every screen, theme and component</td><td class="num">1</td><td><span class="badge done">Covered</span></td></tr>
+        <tr><td>Build</td><td>Gradle Kotlin DSL + version catalog</td><td>Dependencies and versions in one place</td><td class="num">1</td><td><span class="badge done">Covered</span></td></tr>
+        <tr><td>Dependency injection</td><td>Koin</td><td>Creating ViewModels, data sources, repositories</td><td class="num">1</td><td><span class="badge done">Covered</span></td></tr>
+        <tr><td>Navigation</td><td>Navigation Compose (type-safe)</td><td>Moving between screens</td><td class="num">1</td><td><span class="badge done">Covered</span></td></tr>
+        <tr><td>Preferences</td><td>DataStore</td><td>Flags, auth tokens, theme</td><td class="num">1</td><td><span class="badge done">Covered</span></td></tr>
+        <tr><td>Architecture</td><td>MVVM + UDF</td><td>Screen / Route / ViewModel split</td><td class="num">2</td><td><span class="badge done">Covered</span></td></tr>
+        <tr><td>State</td><td>ViewModel + StateFlow</td><td>Each screen's state and logic</td><td class="num">2</td><td><span class="badge done">Covered</span></td></tr>
+        <tr><td>Async</td><td>Coroutines + Flow</td><td>Background work and streams of data</td><td class="num">2</td><td><span class="badge done">Covered</span></td></tr>
+        <tr><td>Startup</td><td>Splash Screen API</td><td>System splash while the app loads</td><td class="num">2</td><td><span class="badge done">Covered</span></td></tr>
+        <tr><td>Tests</td><td>JUnit, Turbine, coroutines-test</td><td>Unit tests for ViewModels</td><td class="num">2</td><td><span class="badge done">Covered</span></td></tr>
+        <tr><td>Tests</td><td>Compose UI test</td><td>Tests that tap and swipe real screens</td><td class="num">2</td><td><span class="badge done">Covered</span></td></tr>
+        <tr><td>Images</td><td>Coil</td><td>GIFs now; network product images later</td><td class="num">3</td><td><span class="badge done">Covered</span></td></tr>
+        <tr><td>Networking</td><td>Ktor Client (OkHttp)</td><td>Calling the DummyJSON API</td><td class="num">4</td><td><span class="badge next">Next</span></td></tr>
+        <tr><td>Serialization</td><td>Kotlinx Serialization</td><td>Turning JSON into Kotlin objects</td><td class="num">4</td><td><span class="badge next">Next</span></td></tr>
+        <tr><td>Backend</td><td>DummyJSON</td><td>Products, categories, login, users</td><td class="num">4</td><td><span class="badge next">Next</span></td></tr>
+        <tr><td>Architecture</td><td>Clean Architecture (repositories, use cases)</td><td>Separating data, domain and UI</td><td class="num">4–6</td><td><span class="badge next">Next</span></td></tr>
+        <tr><td>Local database</td><td>Room</td><td>Product cache, cart, wishlist, orders, addresses</td><td class="num">5</td><td><span class="badge planned">Planned</span></td></tr>
+        <tr><td>Responsive UI</td><td>WindowSizeClass</td><td>Grid columns and layouts per screen size</td><td class="num">11</td><td><span class="badge planned">Planned</span></td></tr>
+        <tr><td>Tests</td><td>MockK</td><td>Mocks where a fake is not simple</td><td class="num">11</td><td><span class="badge planned">Planned</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>Status as of 2026-11-29. The order of the planned phases is a proposal and can change.</footer>
+
+</main>
+</body>
+</html>
